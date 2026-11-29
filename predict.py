@@ -13,6 +13,8 @@ TIME_COLS = ["stars", "forks", "num_issues", "num_pull_requests",
              "num_releases", "author_account_age_years"]
 AI_COLS = ["is_multiplayer", "is_clone_or_tutorial", "has_custom_art",
            "mentions_ai_api", "readme_has_install_instructions"]
+WEB_COLS = ["url_is_live", "load_time_ms", "page_weight_kb",
+            "num_js_files_loaded", "num_internal_pages", "is_mobile_responsive"]
 SHIFT = -0.1
 SCALE = 0.9
 
@@ -78,8 +80,8 @@ def main():
     test = pd.read_csv(HERE / "test.csv")
 
     y = np.log1p(train["hours_spent"])
-    X_train = train.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS)
-    X_test = test.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS, errors="ignore")
+    X_train = train.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS + WEB_COLS)
+    X_test = test.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS + WEB_COLS, errors="ignore")
 
     both = pd.concat([X_train, X_test], keys=["train", "test"])
     both = prepare(both)
