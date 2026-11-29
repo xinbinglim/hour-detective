@@ -11,7 +11,8 @@ HERE = Path(__file__).resolve().parent
 LABELS = ["hours_spent", "log_hours", "hours_bucket"]
 TIME_COLS = ["stars", "forks", "num_issues", "num_pull_requests",
              "num_releases", "author_account_age_years"]
-AI_COLS = ["project_category"]
+AI_COLS = ["is_multiplayer", "is_clone_or_tutorial", "has_custom_art",
+           "mentions_ai_api", "readme_has_install_instructions"]
 SHIFT = -0.1
 SCALE = 0.9
 
