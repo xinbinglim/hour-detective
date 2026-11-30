@@ -19,7 +19,7 @@ README_COLS = ["readme_word_count", "readme_num_headings", "readme_num_images",
                "readme_num_code_blocks", "has_license", "has_docs_folder"]
 AUTHOR_COLS = ["author_prior_projects"]
 SHIFT = -0.1
-SCALE = 1.0
+SCALE = 0.9
 
 def add_features(df):
     df = df.copy()
@@ -106,10 +106,10 @@ def main():
     SEEDS = [42, 1, 2]
     lgb_preds, xgb_preds, cat_preds = [], [], []
     for seed in SEEDS:
-        lgb_model = lgb.LGBMRegressor(**LGB_CAREFUL, subsample_freq=1, random_state=seed, verbose=-1)
-        xgb_model = xgb.XGBRegressor(**XGB_CAREFUL, enable_categorical=True,
+        lgb_model = lgb.LGBMRegressor(**BEST_LGB, subsample_freq=1, random_state=seed, verbose=-1)
+        xgb_model = xgb.XGBRegressor(**BEST_XGB, enable_categorical=True,
                                      tree_method="hist", random_state=seed)
-        cat_model = CatBoostRegressor(**CAT_CAREFUL, cat_features=cat_cols, random_seed=seed,
+        cat_model = CatBoostRegressor(**BEST_CAT, cat_features=cat_cols, random_seed=seed,
                                       thread_count=-1, verbose=0, allow_writing_files=False)
 
         lgb_model.fit(X_tr, y)
