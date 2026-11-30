@@ -19,7 +19,7 @@ README_COLS = ["readme_word_count", "readme_num_headings", "readme_num_images",
                "readme_num_code_blocks", "has_license", "has_docs_folder"]
 AUTHOR_COLS = ["author_prior_projects"]
 SHIFT = -0.1
-SCALE = 0.9
+SCALE = 1.0
 
 def add_features(df):
     df = df.copy()
@@ -78,6 +78,10 @@ BEST_CAT = {
     "l2_leaf_reg": 2.7913342621237325, "random_strength": 1.100700356059648,
 }
 
+LGB_CAREFUL = {**BEST_LGB, "num_leaves": 15, "min_child_samples": 40, "reg_lambda": 5.0}
+XGB_CAREFUL = {**BEST_XGB, "max_depth": 5, "min_child_weight": 20, "reg_lambda": 5.0}
+CAT_CAREFUL = {**BEST_CAT, "depth": 6, "l2_leaf_reg": 10}
+
 def main():
     train = pd.read_csv(HERE / "train.csv")
     test = pd.read_csv(HERE / "test.csv")
@@ -102,10 +106,10 @@ def main():
     SEEDS = [42, 1, 2]
     lgb_preds, xgb_preds, cat_preds = [], [], []
     for seed in SEEDS:
-        lgb_model = lgb.LGBMRegressor(**BEST_LGB, subsample_freq=1, random_state=seed, verbose=-1)
-        xgb_model = xgb.XGBRegressor(**BEST_XGB, enable_categorical=True,
+        lgb_model = lgb.LGBMRegressor(**LGB_CAREFUL, subsample_freq=1, random_state=seed, verbose=-1)
+        xgb_model = xgb.XGBRegressor(**XGB_CAREFUL, enable_categorical=True,
                                      tree_method="hist", random_state=seed)
-        cat_model = CatBoostRegressor(**BEST_CAT, cat_features=cat_cols, random_seed=seed,
+        cat_model = CatBoostRegressor(**CAT_CAREFUL, cat_features=cat_cols, random_seed=seed,
                                       thread_count=-1, verbose=0, allow_writing_files=False)
 
         lgb_model.fit(X_tr, y)

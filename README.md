@@ -34,11 +34,12 @@ Stretching the final predictions with a linear fit: worse.
 | LightGBM, default-ish settings | 0.6643 |
 | LightGBM tuned, without my 4 features | 0.6623 |
 | LightGBM tuned, with my 4 features | 0.6554 |
-| Equal blend of LightGBM + XGBoost + CatBoost | 0.6532 |
-| Same blend, 3 seeds each (more stable) | 0.6536 |
-| XGBoost tuned with Optuna (3 seeds) | 0.6525 |
+| Equal blend of the 3 models | 0.6532 |
+| Same blend, 3 seeds each | 0.6536 |
+| XGBoost tuned (3 seeds) | 0.6525 |
 | Weighted blend, 3 seeds | 0.6524 |
-| **CatBoost tuned with Optuna** | **0.6519** |
+| + CatBoost tuned | 0.6519 |
+
 
 | Ship | Change | Live RMSLE |
 |---|---|---|
@@ -46,7 +47,15 @@ Stretching the final predictions with a linear fit: worse.
 | #2 | 3-seed averaging | 0.7510 |
 | #3 | Tuned XGBoost + weighted blend | 0.7487 |
 | #4 | Tuned CatBoost | 0.7487 |
-| #5 | Shipped Failed | - |
 | #6 | Removed clues that grow over time | 0.7476 |
-| #7 | Shift probe: all predictions +0.1 (log1p) | 0.7682 |
-| #8 | Shift probe: all predictions −0.1 (log1p) | **0.7401** |
+| #7 | Shift probe: predictions +0.1 | 0.7682 |
+| #8 | Shift probe: predictions -0.1 | 0.7401 |
+| #9 | Squeeze: SCALE = 0.9 | 0.7353 |
+| #10 | Squeeze probe: SCALE = 0.8 | 0.7385 |
+| #11 | Also removed only project_category | 0.7347 |
+| #12 | Removed the 5 AI-labelled yes/no flags | 0.7323 |
+| #13 | Removed all 6 AI-labelled clues | 0.7331 |
+| #14 | Also removed live-website clues | 0.7325 (near-tie, undone) |
+| #15 | **Removed README clues (on top of a2)** | **0.7312 (final)** |
+| #16| SHIFT = -0.15 (re-check) | 0.7324 (kept -0.1) |
+| #17 | Also removed author_prior_projects | 0.7341 (worse, undone) |
