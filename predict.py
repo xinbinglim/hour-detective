@@ -17,7 +17,7 @@ WEB_COLS = ["url_is_live", "load_time_ms", "page_weight_kb",
             "num_js_files_loaded", "num_internal_pages", "is_mobile_responsive"]
 README_COLS = ["readme_word_count", "readme_num_headings", "readme_num_images",
                "readme_num_code_blocks", "has_license", "has_docs_folder"]
-SHIFT = -0.15
+SHIFT = -0.1
 SCALE = 0.9
 
 def add_features(df):
