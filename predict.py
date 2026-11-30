@@ -83,8 +83,8 @@ def main():
     test = pd.read_csv(HERE / "test.csv")
 
     y = np.log1p(train["hours_spent"])
-    X_train = train.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS + README_COLS + AUTHOR_COLS)
-    X_test = test.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS + README_COLS + AUTHOR_COLS, errors="ignore")
+    X_train = train.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS + README_COLS)
+    X_test = test.drop(columns=LABELS + ["project_id"] + TIME_COLS + AI_COLS + README_COLS, errors="ignore")
 
     both = pd.concat([X_train, X_test], keys=["train", "test"])
     both = prepare(both)
